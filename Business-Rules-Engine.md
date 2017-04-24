@@ -3,7 +3,7 @@
 ## Introduction:
 As name suggests Business Rules Engine is a framework to write pre-defined and custom rules for business validations and decision making. Business Rules Engines is developed based on DMN (Decision Model and Notation v 1.1) specification and use FEEL (Friendly Enough Expression Language) to write expressions for rules.
 
-## What is DMN:
+## What is Decision Table?
 One of the ways to express decision logic is decision table. A decision table is a tabular representation of a set of related input and output expressions, organized into rules indicating which output entry applies to a specific set of input entries. The decision table contains all (and only) the inputs required to determine the output. Moreover, a complete table contains all possible combinations of input values (all the rules). Decision table is part of DRG (Decision Requirement Graph)
 
 A decision table consists of:
