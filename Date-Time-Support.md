@@ -31,6 +31,29 @@
 - date and time("2012-12-24T23:59:00") - date and time("2012-12-22T03:45:00") = duration("P2DT20H14M")
 - duration("P2Y2M") = duration("P26M")
 
+### The Story of NOW
+
+DMN specification lacks to mention any information on using current date and time. But to enhance usability, ***feel*** includes the notion of now. To create date, time and 'date and time' for the current date and time, just call the ***date, time and 'date and time' in-built functions*** with ***empty string (i.e. "")***. Please refer to the below example for a sample use-case. 
+
+``` javascript
+const payload = {dob : '1988-06-10'}
+const context = '{now: date(""), y: date(dob), age: (years and months duration(y, now)).years}'
+const text = 'if age > 25 then "Legal" else "Illegal"';
+
+const parsedContext = FEEL.parse(context);
+const parsedText = FEEL.parse(text);
+
+parsedContext.build(payload).then(ctx => {
+  const c = Object.assign({}, payload, ctx);
+  return parsedText.build(c);
+}).then((result) => {
+	console.log('Legal');
+}).catch(err => {
+	console.error(err);
+});
+ 
+```
+
 ### For detailed information, check :
 
 [DMN Specification Document](http://www.omg.org/spec/DMN/1.1/)
