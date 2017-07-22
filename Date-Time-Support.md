@@ -47,7 +47,7 @@ parsedContext.build(payload).then(ctx => {
   const c = Object.assign({}, payload, ctx);
   return parsedText.build(c);
 }).then((result) => {
-	console.log('Legal');
+	console.log(result); // 'Legal'
 }).catch(err => {
 	console.error(err);
 });
